@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paşam İletişim · iPhone Tema Paketleri</title>
+  <meta name="description" content="iPhone ana ekranınız için özel tasarım tema paketleri: ikonlar, duvar kağıtları ve widget'lar. Anında dijital teslimat.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Paşam<span>Tema</span></a>
+      <nav class="nav">
+        <a href="#paketler">Paketler</a>
+        <a href="#nasil">Nasıl Çalışır?</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <button class="cart-btn" id="cartOpen" aria-label="Sepeti aç">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="badge">iOS 16 · 17 · 18 · 26 uyumlu</span>
+          <h1>iPhone'unu <em>baştan</em> tasarla.</h1>
+          <p>Özel ikon setleri, uyumlu duvar kağıtları ve widget tasarımlarıyla ana ekranını tek dokunuşta değiştir. Satın al, anında indir.</p>
+          <div class="hero__actions">
+            <a href="#paketler" class="btn btn--primary">Paketleri İncele</a>
+            <a href="#nasil" class="btn btn--ghost">Nasıl kurulur?</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>12+</strong> paket</li>
+            <li><strong>2.500+</strong> ikon</li>
+            <li><strong>Anında</strong> teslimat</li>
+          </ul>
+        </div>
+        <div class="hero__phone" aria-hidden="true">
+          <div class="phone" id="heroPhone"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paketler">
+      <div class="container">
+        <div class="section__head">
+          <h2>Tema Paketleri</h2>
+          <div class="toolbar">
+            <input type="search" id="search" placeholder="Paket ara…" aria-label="Paket ara">
+            <select id="sort" aria-label="Sırala">
+              <option value="popular">En popüler</option>
+              <option value="price-asc">Fiyat: Düşükten yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten düşüğe</option>
+              <option value="new">En yeni</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>Aramanıza uygun paket bulunamadı.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="nasil">
+      <div class="container">
+        <h2>Nasıl Çalışır?</h2>
+        <div class="steps">
+          <div class="step"><span>1</span><h3>Paketini seç</h3><p>Tarzına uygun temayı seç, sepete ekle.</p></div>
+          <div class="step"><span>2</span><h3>Siparişi gönder</h3><p>Siparişini WhatsApp üzerinden ilet, ödeme bilgisini al.</p></div>
+          <div class="step"><span>3</span><h3>Dosyaları indir</h3><p>Ödeme sonrası indirme bağlantısı hemen gönderilir.</p></div>
+          <div class="step"><span>4</span><h3>Kısayollarla kur</h3><p>Adım adım kurulum rehberiyle 15 dakikada hazır.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss">
+      <div class="container container--narrow">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <details><summary>Jailbreak gerekiyor mu?</summary><p>Hayır. Tüm temalar iOS'un kendi Kısayollar uygulaması ve widget uygulamalarıyla kurulur. Cihazınızın garantisini etkilemez.</p></details>
+        <details><summary>Hangi iOS sürümlerinde çalışır?</summary><p>iOS 16 ve üzeri tüm sürümlerde çalışır. iOS 18 ve sonrası için koyu/renkli ikon varyasyonları da pakete dahildir.</p></details>
+        <details><summary>Paketi nasıl teslim alırım?</summary><p>Ödemeniz onaylandıktan sonra ZIP dosyası ve kurulum rehberinin bağlantısı WhatsApp veya e-posta ile gönderilir.</p></details>
+        <details><summary>İade yapılıyor mu?</summary><p>Dijital ürün olduğu için indirme sonrası iade yapılamaz. Kurulumda sorun yaşarsanız ücretsiz destek veriyoruz.</p></details>
+        <details><summary>Birden fazla cihazda kullanabilir miyim?</summary><p>Evet, kişisel kullanım için kendi cihazlarınızın tamamında kullanabilirsiniz.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p><strong>Paşam İletişim</strong> · iPhone Tema Paketleri</p>
+      <p class="muted">iPhone, Apple Inc.'in tescilli markasıdır. Bu site Apple ile bağlantılı değildir.</p>
+      <p class="muted">© <span id="year"></span> Paşam İletişim</p>
+    </div>
+  </footer>
+
+  <!-- Ürün detayı -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="modal__close" data-close aria-label="Kapat">✕</button>
+      <div class="pm" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- Sepet -->
+  <aside class="drawer" id="cart" hidden>
+    <div class="modal__backdrop" data-close-cart></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Sepet">
+      <div class="drawer__head">
+        <h2>Sepetim</h2>
+        <button class="modal__close" data-close-cart aria-label="Kapat">✕</button>
+      </div>
+      <div class="drawer__items" id="cartItems"></div>
+      <div class="drawer__foot">
+        <div class="coupon">
+          <input type="text" id="coupon" placeholder="İndirim kodu">
+          <button class="btn btn--ghost btn--sm" id="applyCoupon">Uygula</button>
+        </div>
+        <p class="coupon-msg" id="couponMsg"></p>
+        <div class="totals" id="totals"></div>
+        <form id="checkout" class="checkout">
+          <input type="text" name="name" placeholder="Ad Soyad" required>
+          <input type="email" name="email" placeholder="E-posta (teslimat için)" required>
+          <button type="submit" class="btn btn--primary btn--block">WhatsApp ile Sipariş Ver</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
